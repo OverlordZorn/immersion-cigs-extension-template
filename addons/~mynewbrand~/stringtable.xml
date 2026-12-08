@@ -9,6 +9,18 @@
         </Key>
     </Package>
     <Package name="Items">
+        <Key ID="STR_cigs_~updateBrandName~_butt">
+            <English>~updateBrandNameBeautified~ Cigarette Butt</English>
+            <French>Mégot ~updateBrandNameBeautified~</French>
+            <Spanish>Colilla ~updateBrandNameBeautified~</Spanish>
+            <Polish>Niedopałek ~updateBrandNameBeautified~</Polish>
+            <Portuguese>Bituca ~updateBrandNameBeautified~</Portuguese>
+            <Russian>Окурок ~updateBrandNameBeautified~</Russian>
+            <German>~updateBrandNameBeautified~ Kippe</German>
+            <Korean>~updateBrandNameBeautified~ 꽁초</Korean>
+            <Japanese>吸い殻 (~updateBrandNameBeautified~)</Japanese>
+            <Chinese>~updateBrandNameBeautified~ 菸蒂</Chinese>
+        </Key>
         <Key ID="STR_cigs_~updateBrandName~_cigarette">
             <English>~updateBrandNameBeautified~ Cigarette</English>
             <French>Cigarette ~updateBrandNameBeautified~</French>
