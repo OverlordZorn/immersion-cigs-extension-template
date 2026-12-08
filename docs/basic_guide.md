@@ -81,6 +81,8 @@ It needs Python 3 and nothing else, and prints how many paths it changed (6). Ru
 
 The model's material points at the main mod (`zrn\cigs\addons\base\data\texture.rvmat`). Leave that as it is.
 
+This model is the pack in the inventory and in a unit's hand. The pack that mission makers place in Eden or Zeus is a pickup object, `cigs_sucky_strike_packObject`, made by the line `PACK_OBJECT(cigpack);` in `cigpack.hpp`: the main mod's pack model with your `data\texture.paa`, and a "Take" action that gives your pack. It needs nothing from you. The older weapon holder (`cigs_sucky_strike_cigpackItem`) stays in the config but is hidden from Eden and Zeus, like the main mod's brands.
+
 #### Or by hand in Object Builder
 
 <details>
@@ -109,14 +111,39 @@ The model's material points at the main mod (`zrn\cigs\addons\base\data\texture.
 Keep `addons\sucky_strike\data\model.cfg` next to the model. It gives the pack model its own `CfgModels` entry. Without it the model uses the engine's global default, which other mods sometimes break.
 </details>
 
-### 5. (Optional) A cigarette without a filter
+### 5. (Optional) Another cigarette shape, and the butt
 <details>
 <summary>Click me to reveal</summary>
 <br>
 
-The template uses the main mod's 85 mm cigarette with a filter. For a filterless one (56 mm, paper down to the mouth end with a tobacco end), replace `QPATH_BASE_MODEL_CIG` with `QPATH_BASE_MODEL_NOFILTER_CIG` in `addons\sucky_strike\cigs_glasses.hpp` and `addons\sucky_strike\cigs_hmd.hpp`, for every stage (0 to 4, including `uniformModel` and `modelOff`).
+The template uses the main mod's 85 mm cigarette with a filter. For another shape, replace `QPATH_BASE_MODEL_CIG` in `addons\sucky_strike\cigs_glasses.hpp` and `addons\sucky_strike\cigs_hmd.hpp`, for every stage (0 to 4, including `uniformModel` and `modelOff`):
 
-The texture layout is the same. The filter part of the texture (u 391–585) isn't used.
+- `QPATH_BASE_MODEL_NOFILTER_CIG`: without a filter, 56 mm, paper down to the mouth end with a tobacco end. The filter part of the texture (u 391–585) isn't used.
+- `QPATH_BASE_MODEL_SLIM_CIG`: a slim, 70 % as thick, the paper 25 % longer (about 100 mm).
+- `QPATH_BASE_MODEL_PAPIROSA_CIG`: a papirosa, about 99 mm. The filter part of the texture is a 60 mm cardboard tube, pinched at the mouth.
+
+The texture layout is the same for all of them.
+
+#### The butt
+
+A finished cigarette leaves a butt, `cigs_sucky_strike_butt`: an inventory item, and litter on the ground, with your `data\texture.paa` on the main mod's butt model of your shape. You only bring the texture; the inventory icon is your `gear_cig4_x_ca.paa`. The template has it as the last line of `CfgWeapons` in `cigs_hmd.hpp`, listed in `weapons[]` in `config.cpp`, its name is `STR_cigs_sucky_strike_butt` in `stringtable.xml`:
+
+```cpp
+    BUTT(QPATH_BASE_MODEL_BUTT_FILTER,filter);
+```
+
+If you changed the shape, change that line to match your `cig4` model:
+
+| Your `cig4` model | Butt line |
+|---|---|
+| `QPATH_BASE_MODEL_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_FILTER,filter);` |
+| `QPATH_BASE_MODEL_SLIM_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_SLIM,filter);` |
+| `QPATH_BASE_MODEL_NOFILTER_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_FILTERLESS,filterless);` |
+| `QPATH_BASE_MODEL_PAPIROSA_CIG4` | `BUTT(QPATH_BASE_MODEL_BUTT_PAPIROSA,papirosa);` |
+
+A cigar brand uses `BUTT_CIGAR;` instead (the cigar butt model and your `data\cigars\cigar_co.paa`), named like "~Brand~ Cigar Stub".
+
+The cigarette finds its butt by its class name (`cigs_sucky_strike_cig4` → `cigs_sucky_strike_butt`), so keep the names as they are. Without a butt, a finished cigarette drops as its stage-4 item.
 </details>
 
 ### 6. (Optional) Adjust Cigarette Burn Time, Cigpack Size and Flavour
@@ -187,6 +214,7 @@ python tools/aceax_logo.py sucky_strike
 
 The Stringtable.xml will contain the localized text for your cigarette brand. Here, you will be able to change the following:
 - Displayname Cigarettes
+- Displayname Butt (what's left of a finished cigarette)
 - Displayname Cigpacks
 - Description Cigpacks
 - Author

@@ -24,11 +24,12 @@ class CfgPatches {
         skipWhenMissingDependencies = 1;
 
         // List of objects (CfgVehicles classes) contained in the addon. Important also for Zeus content (units and groups)
-        units[] = {QGVAR(cigpackItem)};
+        units[] = { QGVAR(cigpackItem), QGVAR(packObject) };
 
         // List of weapons (CfgWeapons classes) contained in the addon.
         // Every burn stage with _DEV_VERSION_ 1 (include\zrn\cigs\addons\main\debug_mode.hpp), only the full cigarette without.
-        weapons[] = { WEAPONS_ARRAY_CIGS };
+        // QGVAR(butt) is what's left of a finished cigarette (cigs_hmd.hpp).
+        weapons[] = { WEAPONS_ARRAY_CIGS, QGVAR(butt) };
 
     };
 };
